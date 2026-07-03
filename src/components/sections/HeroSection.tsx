@@ -22,7 +22,7 @@ function WordReveal({
           key={i}
           className={`${
             serif ? "heading-display-serif" : ""
-          } animate-[hero-word-reveal_0.8s_cubic-bezier(0.16,1,0.3,1)_${(delay + i * interval).toFixed(2)}s_both]`}
+          } break-words animate-[hero-word-reveal_0.8s_cubic-bezier(0.16,1,0.3,1)_${(delay + i * interval).toFixed(2)}s_both]`}
         >
           {word}
         </span>
@@ -84,7 +84,7 @@ export default async function HeroSection() {
 
         {/* Hero heading with split-word reveal */}
         <h1 className="heading-hero">
-          <span className="bg-gradient-to-r from-accent via-text-primary to-accent bg-clip-text bg-[length:200%_auto] text-transparent animate-[gradient-shift_6s_ease-in-out_infinite]">
+          <span className="inline-block bg-gradient-to-r from-accent via-text-primary to-accent bg-clip-text bg-[length:200%_auto] text-transparent animate-[gradient-shift_6s_ease-in-out_infinite]">
             <WordReveal text={t("headline")} delay={0.3} interval={0.09} serif />
           </span>
         </h1>

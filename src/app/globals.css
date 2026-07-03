@@ -194,10 +194,19 @@ body {
 
 /* ===== Typography utilities ===== */
 .heading-hero {
-  font-size: 2.5rem;
+  font-size: clamp(1.6rem, 7.5cqi, 2.5rem);
   font-weight: 600;
-  line-height: 1.0;
+  line-height: 1.1;
   letter-spacing: -0.04em;
+}
+@media (min-width: 400px) {
+  .heading-hero { font-size: 2.5rem; }
+}
+@media (min-width: 768px) {
+  .heading-hero { font-size: 4rem; }
+}
+@media (min-width: 1024px) {
+  .heading-hero { font-size: 5.5rem; }
 }
 @media (min-width: 768px) {
   .heading-hero { font-size: 4rem; }
@@ -306,8 +315,11 @@ body {
   font-family: var(--font-display), Georgia, serif;
   font-weight: 400;
   font-style: italic;
-  line-height: 0.9;
+  line-height: 1.05;
   letter-spacing: -0.04em;
+}
+@media (min-width: 768px) {
+  .heading-display-serif { line-height: 0.9; }
 }
 
 /* ===== Noise overlay ===== */
