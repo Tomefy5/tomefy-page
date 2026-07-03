@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="/images/logo-with-name.png">
-    <img alt="Tomefy" src="/images/logo-with-name.png" width="400">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Tomefy5/tomefy-page/main/public/images/logo-with-name.png">
+    <img alt="Tomefy" src="https://raw.githubusercontent.com/Tomefy5/tomefy-page/main/public/images/logo-with-name.png" width="400">
   </picture>
 </p>
 
@@ -20,22 +20,22 @@ As an engineer, I spent years believing the code was what mattered most. But I'v
 <p align="center">
   <a href="https://sainalabs.com">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="/images/Saina_Labs_-_Logo-removebg-preview.png">
-      <img alt="Saina Labs" src="/images/Saina_Labs_-_Logo-removebg-preview.png" height="36">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Tomefy5/tomefy-page/main/public/images/Saina_Labs_-_Logo-removebg-preview.png">
+      <img alt="Saina Labs" src="https://raw.githubusercontent.com/Tomefy5/tomefy-page/main/public/images/Saina_Labs_-_Logo-removebg-preview.png" height="36">
     </picture>
   </a>
   &nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://antoka.mg">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="/images/antoka-without-bg.png">
-      <img alt="Antoka" src="/images/antoka-without-bg.png" height="36">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Tomefy5/tomefy-page/main/public/images/antoka-without-bg.png">
+      <img alt="Antoka" src="https://raw.githubusercontent.com/Tomefy5/tomefy-page/main/public/images/antoka-without-bg.png" height="36">
     </picture>
   </a>
   &nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://haylalana.com">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="/images/haylalana-logo.png">
-      <img alt="Haylalàna" src="/images/haylalana-logo.png" height="36">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Tomefy5/tomefy-page/main/public/images/haylalana-logo.png">
+      <img alt="Haylalàna" src="https://raw.githubusercontent.com/Tomefy5/tomefy-page/main/public/images/haylalana-logo.png" height="36">
     </picture>
   </a>
 </p>
