@@ -47,5 +47,5 @@ As an engineer, I spent years believing the code was what mattered most. But I'v
 ---
 
 <p align="center">
-  <a href="https://tomefy.com">tomefy.com</a>
+  <a href="https://tomefy.page">tomefy.page</a>
 </p>
