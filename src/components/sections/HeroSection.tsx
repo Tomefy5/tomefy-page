@@ -1,79 +1,129 @@
-import { getTranslations, getLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { LinkButton } from "@/components/ui";
-import MouseParallax from "@/components/ui/MouseParallax";
 import HeroBackground from "@/components/ui/HeroBackground";
+import MotionWrapper from "@/components/ui/MotionWrapper";
+
+function WordReveal({
+  text,
+  delay = 0,
+  interval = 0.08,
+  serif = false,
+}: {
+  text: string;
+  delay?: number;
+  interval?: number;
+  serif?: boolean;
+}) {
+  const words = text.split(" ");
+  return (
+    <span className="inline-flex flex-wrap gap-x-[0.3em]">
+      {words.map((word, i) => (
+        <span
+          key={i}
+          className={`${
+            serif ? "heading-display-serif" : ""
+          } animate-[hero-word-reveal_0.8s_cubic-bezier(0.16,1,0.3,1)_${(delay + i * interval).toFixed(2)}s_both]`}
+        >
+          {word}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function MagneticButton({
+  children,
+  href,
+  variant = "primary",
+  className = "",
+}: {
+  children: React.ReactNode;
+  href: string;
+  variant?: "primary" | "ghost";
+  className?: string;
+}) {
+  return (
+    <LinkButton href={href} variant={variant} className={className}>
+      {children}
+    </LinkButton>
+  );
+}
 
 export default async function HeroSection() {
   const t = await getTranslations("HomePage.hero");
-  const locale = await getLocale();
-  const lines = t("headline").split("\n");
 
   return (
-    <section className="relative min-h-screen overflow-hidden">
-      {/* 3D background scene — lazy loaded */}
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden">
       <HeroBackground />
 
-      {/* Floating decorative circle with mouse parallax */}
-      <MouseParallax intensity={10} className="pointer-events-none absolute -right-32 top-[10%] -z-10 hidden md:block">
-        <div className="animate-float-circle">
-          <div className="h-[450px] w-[450px] rounded-full border border-accent/15" />
-        </div>
-      </MouseParallax>
+      {/* Decorative corner glows */}
+      <div
+        className="pointer-events-none absolute -left-40 -top-40 h-[500px] w-[500px] opacity-20 md:h-[600px] md:w-[600px]"
+        aria-hidden="true"
+        style={{
+          background:
+            "radial-gradient(circle at center, rgba(201, 169, 255, 0.12), transparent 70%)",
+        }}
+      />
+      <div
+        className="pointer-events-none absolute -bottom-32 -right-32 h-[400px] w-[400px] opacity-10 md:h-[500px] md:w-[500px]"
+        aria-hidden="true"
+        style={{
+          background:
+            "radial-gradient(circle at center, rgba(180, 140, 255, 0.08), transparent 70%)",
+        }}
+      />
 
-      {/* Secondary floating circle with mouse parallax */}
-      <MouseParallax intensity={6} className="pointer-events-none absolute -left-20 bottom-[20%] -z-10 hidden lg:block">
-        <div className="animate-float-circle-slow">
-          <div className="h-[200px] w-[200px] rounded-full border border-accent/10" />
-        </div>
-      </MouseParallax>
-
-      {/* Content */}
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-6 md:px-10 lg:px-12">
-        <div className="max-w-3xl">
-          {/* Eyebrow */}
-          <p
-            className="label-eyebrow text-accent animate-[hero-fade-up_0.5s_ease-out_0s_both]"
-          >
+      <div className="relative z-10 mx-auto max-w-5xl px-6 text-center md:px-10 lg:px-12">
+        {/* Eyebrow label */}
+        <MotionWrapper variant="fadeInUp" delay={0.1}>
+          <p className="label-eyebrow mb-6 animate-[hero-word-reveal-secondary_0.6s_ease-out_0.15s_both] text-accent-secondary">
             {t("eyebrow")}
           </p>
+        </MotionWrapper>
 
-          {/* Headline */}
-          <h1
-            className="heading-hero mt-6 animate-[hero-fade-up_0.7s_ease-out_0.15s_both]"
-          >
-            {lines.map((line, i) => (
-              <span key={i}>
-                {line}
-                {i < lines.length - 1 && <br />}
-              </span>
-            ))}
-          </h1>
+        {/* Hero heading with split-word reveal */}
+        <h1 className="heading-hero">
+          <span className="bg-gradient-to-r from-accent via-text-primary to-accent bg-clip-text bg-[length:200%_auto] text-transparent animate-[gradient-shift_6s_ease-in-out_infinite]">
+            <WordReveal text={t("headline")} delay={0.3} interval={0.09} serif />
+          </span>
+        </h1>
 
-          {/* Subtitle */}
-          <p
-            className="text-body-lg mt-6 max-w-xl text-text-secondary animate-[hero-fade-up_0.5s_ease-out_0.35s_both]"
-          >
+        {/* Subtitle */}
+        <MotionWrapper variant="fadeInUp" delay={0.8}>
+          <p className="mx-auto mt-6 max-w-2xl text-balance text-body-lg text-text-secondary animate-[hero-word-reveal-secondary_0.8s_ease-out_0.85s_both] md:text-xl">
             {t("subtitle")}
           </p>
+        </MotionWrapper>
 
-          {/* Single primary CTA */}
-          <div
-            className="mt-10 animate-[hero-fade-up_0.5s_ease-out_0.5s_both]"
-          >
-            <LinkButton href={`/${locale}/work`}>
+        {/* CTAs */}
+        <MotionWrapper variant="fadeInUp" delay={1.0}>
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row animate-[hero-word-reveal-secondary_0.8s_ease-out_1.0s_both]">
+            <MagneticButton
+              href="/contact"
+              className="!px-8 !py-3.5 !text-sm"
+            >
               {t("cta")}
               <span aria-hidden="true">&rarr;</span>
-            </LinkButton>
+            </MagneticButton>
+            <MagneticButton
+              href="/work"
+              variant="ghost"
+              className="!px-8 !py-3.5 !text-sm"
+            >
+              {t("secondaryAction")}
+            </MagneticButton>
           </div>
-        </div>
+        </MotionWrapper>
+      </div>
 
-        {/* Subtle scroll indicator */}
-        <div
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-[hero-fade_0.5s_ease-out_1.2s_both]"
-        >
-          <div className="flex flex-col items-center gap-2">
-            <div className="h-8 w-px bg-gradient-to-b from-accent/40 to-transparent" />
-          </div>
+      {/* Enhanced scroll indicator */}
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-[hero-fade_0.5s_ease-out_1.8s_both]">
+        <div className="flex flex-col items-center gap-2">
+          <span className="h-10 w-px bg-gradient-to-b from-accent/40 to-transparent animate-[scroll-hint_2.5s_ease-in-out_infinite]" />
+          <span className="text-[0.625rem] font-medium tracking-[0.15em] text-text-tertiary/50 uppercase animate-[breathe_3s_ease-in-out_infinite]">
+            Scroll
+          </span>
         </div>
       </div>
     </section>

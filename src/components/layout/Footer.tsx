@@ -47,7 +47,7 @@ export default async function Footer({ locale }: { locale: string }) {
                   <li key={href}>
                     <Link
                       href={`/${locale}/${href}`}
-                      className="nav-link inline-block text-text-secondary transition-all duration-200 hover:text-accent hover:-translate-y-0.5"
+                      className="nav-link inline-block text-text-secondary transition-all duration-200 hover:text-accent hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
                     >
                       {t(`${key}.title`)}
                     </Link>
@@ -69,7 +69,7 @@ export default async function Footer({ locale }: { locale: string }) {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="nav-link inline-block text-text-secondary transition-all duration-200 hover:text-accent hover:-translate-y-0.5"
+                    className="nav-link inline-block text-text-secondary transition-all duration-200 hover:text-accent hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
                   >
                     {label}
                   </a>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/metadata";
-import { PageLayout } from "@/components/ui";
+import { PageLayout, SectionDivider } from "@/components/ui";
 import {
   HeroSection,
   FounderSection,
@@ -26,11 +26,17 @@ export default function HomePage() {
   return (
     <PageLayout>
       <HeroSection />
+      <SectionDivider variant="curve" />
       <FounderSection />
+      <SectionDivider variant="angled" />
       <ProofSection />
+      <SectionDivider variant="wave" />
       <FeaturedWorkSection />
+      <SectionDivider variant="rounded-peak" />
       <LabSection />
+      <SectionDivider variant="angled" />
       <NotesPreviewSection />
+      <SectionDivider variant="curve" />
       <ContactCtaSection />
     </PageLayout>
   );

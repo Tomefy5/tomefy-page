@@ -10,15 +10,45 @@ type Blob = {
   radius: number;
   color: string;
   phase: number;
+  layer: number;
 };
 
-const BLOBS: Omit<Blob, "x" | "y" | "vx" | "vy" | "phase">[] = [
-  { radius: 400, color: "rgba(201, 169, 255, 0.06)" },
-  { radius: 300, color: "rgba(180, 140, 255, 0.04)" },
-  { radius: 350, color: "rgba(220, 190, 255, 0.03)" },
-  { radius: 250, color: "rgba(160, 120, 240, 0.04)" },
-  { radius: 200, color: "rgba(200, 160, 255, 0.02)" },
+const LAYER_CONFIG = [
+  { count: 3, baseRadius: 500, opacity: 0.05, speed: 0.15 },
+  { count: 3, baseRadius: 350, opacity: 0.07, speed: 0.3 },
+  { count: 4, baseRadius: 200, opacity: 0.04, speed: 0.5 },
 ];
+
+const COLORS = [
+  "rgba(201, 169, 255, OPACITY)",
+  "rgba(180, 140, 255, OPACITY)",
+  "rgba(220, 190, 255, OPACITY)",
+  "rgba(160, 120, 240, OPACITY)",
+  "rgba(200, 160, 255, OPACITY)",
+];
+
+function buildBlobs(w: number, h: number): Blob[] {
+  const blobs: Blob[] = [];
+  LAYER_CONFIG.forEach((layer, li) => {
+    for (let i = 0; i < layer.count; i++) {
+      const color = COLORS[(li * layer.count + i) % COLORS.length].replace(
+        "OPACITY",
+        String(layer.opacity * (0.7 + Math.random() * 0.6))
+      );
+      blobs.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * layer.speed,
+        vy: (Math.random() - 0.5) * layer.speed,
+        radius: layer.baseRadius * (0.6 + Math.random() * 0.8),
+        color,
+        phase: Math.random() * Math.PI * 2,
+        layer: li,
+      });
+    }
+  });
+  return blobs;
+}
 
 export default function GradientMesh() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -53,14 +83,7 @@ export default function GradientMesh() {
       ctx!.scale(dpr, dpr);
 
       if (blobsRef.current.length === 0) {
-        blobsRef.current = BLOBS.map((b) => ({
-          ...b,
-          x: Math.random() * window.innerWidth,
-          y: Math.random() * window.innerHeight,
-          vx: (Math.random() - 0.5) * 0.3,
-          vy: (Math.random() - 0.5) * 0.3,
-          phase: Math.random() * Math.PI * 2,
-        }));
+        blobsRef.current = buildBlobs(window.innerWidth, window.innerHeight);
       }
     }
 
@@ -85,34 +108,51 @@ export default function GradientMesh() {
       const mx = mouseRef.current.x;
       const my = mouseRef.current.y;
 
-      blobsRef.current.forEach((blob, i) => {
+      blobsRef.current.forEach((blob) => {
         const t = time * 0.0003 + blob.phase;
+        const layerInfluence = 1 - blob.layer * 0.25;
 
-        blob.vx += Math.sin(t + i) * 0.002;
-        blob.vy += Math.cos(t + i * 1.3) * 0.002;
+        blob.vx += Math.sin(t + blob.phase) * 0.003 * layerInfluence;
+        blob.vy += Math.cos(t * 1.3 + blob.phase * 1.2) * 0.003 * layerInfluence;
 
-        blob.vx += (mx - 0.5) * 0.001 * (i + 1) * 0.1;
-        blob.vy += (my - 0.5) * 0.001 * (i + 1) * 0.1;
+        blob.vx += (mx - 0.5) * 0.002 * layerInfluence;
+        blob.vy += (my - 0.5) * 0.002 * layerInfluence;
 
         const speed = Math.sqrt(blob.vx ** 2 + blob.vy ** 2);
-        if (speed > 0.5) {
-          blob.vx = (blob.vx / speed) * 0.5;
-          blob.vy = (blob.vy / speed) * 0.5;
+        const maxSpeed = 0.3 + blob.layer * 0.15;
+        if (speed > maxSpeed) {
+          blob.vx = (blob.vx / speed) * maxSpeed;
+          blob.vy = (blob.vy / speed) * maxSpeed;
         }
 
         blob.x += blob.vx;
         blob.y += blob.vy;
 
-        if (blob.x < -blob.radius) blob.x = w + blob.radius;
-        if (blob.x > w + blob.radius) blob.x = -blob.radius;
-        if (blob.y < -blob.radius) blob.y = h + blob.radius;
-        if (blob.y > h + blob.radius) blob.y = -blob.radius;
+        const margin = blob.radius;
+        if (blob.x < -margin) blob.x = w + margin;
+        if (blob.x > w + margin) blob.x = -margin;
+        if (blob.y < -margin) blob.y = h + margin;
+        if (blob.y > h + margin) blob.y = -margin;
 
-        const pulse = 1 + Math.sin(t * 0.5 + i * 0.7) * 0.05;
+        const pulse = 1 + Math.sin(t * 0.4 + blob.phase) * 0.12;
         const r = blob.radius * pulse;
 
-        const gradient = ctx!.createRadialGradient(blob.x, blob.y, 0, blob.x, blob.y, r);
-        gradient.addColorStop(0, blob.color.replace("0.06", String(0.06 * (1 + Math.sin(t * 0.3 + i) * 0.3))));
+        const gradient = ctx!.createRadialGradient(
+          blob.x, blob.y, 0,
+          blob.x, blob.y, r
+        );
+
+        const alpha = blob.layer === 0
+          ? 0.06 * (1 + Math.sin(t * 0.2 + blob.phase) * 0.4)
+          : blob.layer === 1
+            ? 0.08 * (1 + Math.sin(t * 0.35 + blob.phase * 1.5) * 0.5)
+            : 0.05 * (1 + Math.sin(t * 0.5 + blob.phase * 2) * 0.6);
+
+        const colorStr = blob.color.replace(
+          /[\d.]+(?=\)$)/,
+          String(alpha)
+        );
+        gradient.addColorStop(0, colorStr);
         gradient.addColorStop(1, "transparent");
 
         ctx!.fillStyle = gradient;

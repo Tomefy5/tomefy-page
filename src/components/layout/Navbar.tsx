@@ -127,21 +127,26 @@ export default function Navbar() {
           {navItems.map(({ href, translationKey, exact = false }) => {
             const active = isLinkActive(href, exact);
             return (
-              <Link
-                key={translationKey}
-                href={`/${locale}/${href}`}
-                className={`nav-link rounded-lg px-3 py-1.5 transition-all duration-200 ${
-                  active
-                    ? "text-accent"
-                    : "text-text-secondary hover:bg-accent-glass hover:text-text-primary"
-                }`}
-                aria-current={active ? "page" : undefined}
-              >
-                {t(`${translationKey}.title`)}
-                {active && (
-                  <span className="absolute -bottom-1 left-3 right-3 h-0.5 rounded-full bg-accent" />
-                )}
-              </Link>
+              <div key={translationKey} className="group">
+                <Link
+                  href={`/${locale}/${href}`}
+                  className={`nav-link relative rounded-lg px-3 py-1.5 transition-all duration-200 ${
+                    active
+                      ? "text-accent"
+                      : "text-text-secondary hover:text-text-primary"
+                  }`}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {t(`${translationKey}.title`)}
+                  <span
+                    className={`absolute -bottom-1 left-3 right-3 h-px rounded-full transition-all duration-300 ${
+                      active
+                        ? "bg-accent scale-x-100"
+                        : "bg-accent/40 scale-x-0 group-hover:scale-x-100"
+                    }`}
+                  />
+                </Link>
+              </div>
             );
           })}
         </nav>

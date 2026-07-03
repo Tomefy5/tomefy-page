@@ -12,6 +12,8 @@ export { default as HeroScene } from "./HeroScene";
 export { default as HeroBackground } from "./HeroBackground";
 export { default as MouseParallax } from "./MouseParallax";
 export { default as SectionDivider } from "./SectionDivider";
+export { default as AnimatedCounter } from "./AnimatedCounter";
 export { Button, LinkButton } from "./Button";
 export { default as PageTransition } from "./PageTransition";
 export { default as PageLayout } from "./PageLayout";
+export { default as CursorFollower } from "./CursorFollower";
