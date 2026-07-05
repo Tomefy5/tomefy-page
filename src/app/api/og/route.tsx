@@ -3,6 +3,10 @@ import { ImageResponse } from "next/og";
 export const runtime = "edge";
 
 export async function GET() {
+  const geistRegular = fetch(
+    new URL("https://cdn.jsdelivr.net/fontsource/fonts/geist@latest/latin-400-normal.woff"),
+  ).then((res) => res.arrayBuffer());
+
   return new ImageResponse(
     (
       <div
@@ -68,6 +72,14 @@ export async function GET() {
     {
       width: 1200,
       height: 630,
+      fonts: [
+        {
+          name: "Geist",
+          data: await geistRegular,
+          weight: 400,
+          style: "normal",
+        },
+      ],
     }
   );
 }

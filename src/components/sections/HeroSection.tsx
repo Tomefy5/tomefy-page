@@ -1,7 +1,15 @@
 import { getTranslations } from "next-intl/server";
+import { Instrument_Serif } from "next/font/google";
 import { LinkButton } from "@/components/ui";
 import HeroBackground from "@/components/ui/HeroBackground";
 import MotionWrapper from "@/components/ui/MotionWrapper";
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
 
 function WordReveal({
   text,
@@ -53,7 +61,7 @@ export default async function HeroSection() {
   const t = await getTranslations("HomePage.hero");
 
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden">
+    <section className={`relative flex min-h-screen items-center justify-center overflow-hidden ${instrumentSerif.variable}`}>
       <HeroBackground />
 
       {/* Decorative corner glows */}
@@ -84,7 +92,7 @@ export default async function HeroSection() {
 
         {/* Hero heading with split-word reveal */}
         <h1 className="heading-hero">
-          <span className="inline-block bg-gradient-to-r from-accent via-text-primary to-accent bg-clip-text bg-[length:200%_auto] text-transparent animate-[gradient-shift_6s_ease-in-out_infinite]">
+          <span className="inline-block bg-gradient-to-r from-accent via-text-primary to-accent bg-clip-text bg-[length:200%_auto] text-transparent animate-[gradient-shift_6s_ease-in-out_infinite] will-change-[background-position]">
             <WordReveal text={t("headline")} delay={0.3} interval={0.09} serif />
           </span>
         </h1>

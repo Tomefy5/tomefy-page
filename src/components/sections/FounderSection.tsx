@@ -15,7 +15,7 @@ export default async function FounderSection() {
             <div className="shrink-0">
               <div className="relative h-44 w-44 overflow-hidden rounded-full border border-border-glass md:h-48 md:w-48">
                 <Image
-                  src="/images/tomefy-pdp.png"
+                  src="/images/tomefy-pdp.webp"
                   alt="Tomefy"
                   fill
                   className="object-cover"

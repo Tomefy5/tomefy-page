@@ -17,3 +17,4 @@ export { Button, LinkButton } from "./Button";
 export { default as PageTransition } from "./PageTransition";
 export { default as PageLayout } from "./PageLayout";
 export { default as CursorFollower } from "./CursorFollower";
+export { default as NoiseOverlay } from "./NoiseOverlay";

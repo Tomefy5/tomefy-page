@@ -3,7 +3,10 @@
 import { useRef, useMemo, useEffect, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { AdaptiveDpr, AdaptiveEvents } from "@react-three/drei";
-import * as THREE from "three";
+import type { LineSegments, Mesh, Points } from "three";
+
+const AdditiveBlending = 1;
+const DoubleSide = 2;
 
 function seededRandom(seed: number) {
   let s = seed;
@@ -13,8 +16,25 @@ function seededRandom(seed: number) {
   };
 }
 
-function NeuralWeb({ count = 35 }: { count?: number }) {
-  const lineRef = useRef<THREE.LineSegments>(null);
+function useInViewport(ref: React.RefObject<HTMLElement | null>) {
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref]);
+
+  return inView;
+}
+
+function NeuralWeb({ count = 35, paused }: { count?: number; paused: boolean }) {
+  const lineRef = useRef<LineSegments>(null);
 
   const nodePositions = useMemo(() => {
     const rng = seededRandom(44);
@@ -49,13 +69,12 @@ function NeuralWeb({ count = 35 }: { count?: number }) {
   }, [nodePositions]);
 
   useFrame(({ clock }) => {
-    if (lineRef.current) {
-      lineRef.current.position.x =
-        Math.sin(clock.elapsedTime * 0.06) * 0.08;
-      lineRef.current.position.y =
-        Math.cos(clock.elapsedTime * 0.05) * 0.08;
-      lineRef.current.rotation.y += 0.001;
-    }
+    if (paused || !lineRef.current) return;
+    lineRef.current.position.x =
+      Math.sin(clock.elapsedTime * 0.06) * 0.08;
+    lineRef.current.position.y =
+      Math.cos(clock.elapsedTime * 0.05) * 0.08;
+    lineRef.current.rotation.y += 0.001;
   });
 
   return (
@@ -76,8 +95,8 @@ function NeuralWeb({ count = 35 }: { count?: number }) {
   );
 }
 
-function DataParticles({ count = 50 }: { count?: number }) {
-  const meshRef = useRef<THREE.Points>(null);
+function DataParticles({ count = 50, paused }: { count?: number; paused: boolean }) {
+  const meshRef = useRef<Points>(null);
 
   const [positions, velocities, sizes] = useMemo(() => {
     const rng = seededRandom(45);
@@ -100,24 +119,23 @@ function DataParticles({ count = 50 }: { count?: number }) {
   }, [count]);
 
   useFrame(() => {
-    if (meshRef.current) {
-      const pos = meshRef.current.geometry.attributes.position
-        .array as Float32Array;
-      for (let i = 0; i < count; i++) {
-        pos[i * 3] += velocities[i * 3];
-        pos[i * 3 + 1] += velocities[i * 3 + 1];
-        pos[i * 3 + 2] += velocities[i * 3 + 2];
-        const dist = Math.sqrt(
-          pos[i * 3] ** 2 + pos[i * 3 + 1] ** 2 + pos[i * 3 + 2] ** 2,
-        );
-        if (dist > 5) {
-          pos[i * 3] *= 0.97;
-          pos[i * 3 + 1] *= 0.97;
-          pos[i * 3 + 2] *= 0.97;
-        }
+    if (paused || !meshRef.current) return;
+    const pos = meshRef.current.geometry.attributes.position
+      .array as Float32Array;
+    for (let i = 0; i < count; i++) {
+      pos[i * 3] += velocities[i * 3];
+      pos[i * 3 + 1] += velocities[i * 3 + 1];
+      pos[i * 3 + 2] += velocities[i * 3 + 2];
+      const dist = Math.sqrt(
+        pos[i * 3] ** 2 + pos[i * 3 + 1] ** 2 + pos[i * 3 + 2] ** 2,
+      );
+      if (dist > 5) {
+        pos[i * 3] *= 0.97;
+        pos[i * 3 + 1] *= 0.97;
+        pos[i * 3 + 2] *= 0.97;
       }
-      meshRef.current.geometry.attributes.position.needsUpdate = true;
     }
+    meshRef.current.geometry.attributes.position.needsUpdate = true;
   });
 
   return (
@@ -135,20 +153,21 @@ function DataParticles({ count = 50 }: { count?: number }) {
         transparent
         opacity={0.5}
         sizeAttenuation
-        blending={THREE.AdditiveBlending}
+        blending={AdditiveBlending}
         depthWrite={false}
       />
     </points>
   );
 }
 
-function AICore() {
-  const dodecRef = useRef<THREE.Mesh>(null);
-  const octaRef = useRef<THREE.Mesh>(null);
-  const glowRef = useRef<THREE.Mesh>(null);
+function AICore({ paused }: { paused: boolean }) {
+  const dodecRef = useRef<Mesh>(null);
+  const octaRef = useRef<Mesh>(null);
+  const glowRef = useRef<Mesh>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
 
   useFrame(({ pointer, clock }) => {
+    if (paused) return;
     mouseRef.current.x += (pointer.x * 0.25 - mouseRef.current.x) * 0.02;
     mouseRef.current.y += (pointer.y * 0.25 - mouseRef.current.y) * 0.02;
     const mx = mouseRef.current.x;
@@ -232,15 +251,17 @@ function OrbitRing({
   color = "#66eeff",
   tiltX = 0,
   tiltZ = 0,
+  paused,
 }: {
   radius?: number;
   speed?: number;
   color?: string;
   tiltX?: number;
   tiltZ?: number;
+  paused: boolean;
 }) {
-  const ringRef = useRef<THREE.Mesh>(null);
-  const dotsRef = useRef<THREE.Points>(null);
+  const ringRef = useRef<Mesh>(null);
+  const dotsRef = useRef<Points>(null);
 
   const dotPositions = useMemo(() => {
     const count = 10;
@@ -255,6 +276,7 @@ function OrbitRing({
   }, [radius]);
 
   useFrame((_, delta) => {
+    if (paused) return;
     if (ringRef.current) ringRef.current.rotation.z += delta * speed;
     if (dotsRef.current) dotsRef.current.rotation.z += delta * speed;
   });
@@ -268,7 +290,7 @@ function OrbitRing({
           transparent
           opacity={0.1}
           depthWrite={false}
-          side={THREE.DoubleSide}
+          side={DoubleSide}
         />
       </mesh>
       <points ref={dotsRef}>
@@ -284,7 +306,7 @@ function OrbitRing({
           transparent
           opacity={0.4}
           sizeAttenuation
-          blending={THREE.AdditiveBlending}
+          blending={AdditiveBlending}
           depthWrite={false}
         />
       </points>
@@ -292,7 +314,7 @@ function OrbitRing({
   );
 }
 
-function Scene() {
+function Scene({ paused }: { paused: boolean }) {
   return (
     <>
       <ambientLight intensity={0.4} />
@@ -303,43 +325,20 @@ function Scene() {
         color="#c9a9ff"
       />
 
-      {/* Neural network web */}
-      <NeuralWeb count={35} />
-
-      {/* Central AI core */}
-      <AICore />
-
-      {/* Orbital data rings */}
-      <OrbitRing
-        radius={1.2}
-        speed={0.25}
-        color="#c9a9ff"
-        tiltX={0.4}
-        tiltZ={0.2}
-      />
-      <OrbitRing
-        radius={1.5}
-        speed={-0.18}
-        color="#66eeff"
-        tiltX={-0.3}
-        tiltZ={0.5}
-      />
-      <OrbitRing
-        radius={1.9}
-        speed={0.22}
-        color="#c9a9ff"
-        tiltX={0.6}
-        tiltZ={-0.15}
-      />
-
-      {/* Data stream particles */}
-      <DataParticles count={50} />
+      <NeuralWeb count={35} paused={paused} />
+      <AICore paused={paused} />
+      <OrbitRing radius={1.2} speed={0.25} color="#c9a9ff" tiltX={0.4} tiltZ={0.2} paused={paused} />
+      <OrbitRing radius={1.5} speed={-0.18} color="#66eeff" tiltX={-0.3} tiltZ={0.5} paused={paused} />
+      <OrbitRing radius={1.9} speed={0.22} color="#c9a9ff" tiltX={0.6} tiltZ={-0.15} paused={paused} />
+      <DataParticles count={50} paused={paused} />
     </>
   );
 }
 
 export default function HeroScene() {
   const [cameraZ, setCameraZ] = useState(7);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inView = useInViewport(containerRef);
 
   useEffect(() => {
     const update = () => setCameraZ(window.innerWidth < 768 ? 9 : 7);
@@ -349,7 +348,7 @@ export default function HeroScene() {
   }, []);
 
   return (
-    <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div ref={containerRef} className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
       <Canvas
         dpr={[1, 1.5]}
         camera={{ position: [0, 0, cameraZ], fov: 45 }}
@@ -358,7 +357,7 @@ export default function HeroScene() {
       >
         <AdaptiveDpr pixelated />
         <AdaptiveEvents />
-        <Scene />
+        <Scene paused={!inView} />
       </Canvas>
     </div>
   );

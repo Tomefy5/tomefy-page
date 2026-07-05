@@ -3,11 +3,11 @@ import { Suspense } from "react";
 import { locales } from "@/lib/i18n";
 import { getMessages } from "next-intl/server";
 import { NextIntlClientProvider } from "next-intl";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import PageTransition from "@/components/ui/PageTransition";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { GradientMesh, CursorFollower } from "@/components/ui";
+import { GradientMesh, CursorFollower, NoiseOverlay } from "@/components/ui";
 import { siteUrl } from "@/lib/constants";
 
 const geistSans = Geist({
@@ -19,13 +19,6 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: "400",
   display: "swap",
 });
 
@@ -45,8 +38,17 @@ const jsonLd = {
 
 async function NavbarWrapper() {
   const messages = await getMessages();
+  const navMessages = {
+    Home: messages.Home,
+    About: messages.About,
+    Work: messages.Work,
+    Lab: messages.Lab,
+    Entrepreneurship: messages.Entrepreneurship,
+    Notes: messages.Notes,
+    Contact: messages.Contact,
+  };
   return (
-    <NextIntlClientProvider messages={messages}>
+    <NextIntlClientProvider messages={navMessages}>
       <Navbar />
     </NextIntlClientProvider>
   );
@@ -76,10 +78,9 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="relative flex min-h-full flex-col bg-bg-primary text-text-primary selection:bg-accent-subtle selection:text-accent-hover">
-        <link rel="preload" as="image" href="/images/logo-alone.png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -94,7 +95,7 @@ export default async function LocaleLayout({
         </div>
 
         {/* Subtle noise overlay for texture depth */}
-        <div className="noise-overlay" aria-hidden="true" />
+        <NoiseOverlay />
 
         <a
           href="#main-content"

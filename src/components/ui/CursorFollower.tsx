@@ -2,11 +2,15 @@
 
 import { useEffect, useRef } from "react";
 
+const IDLE_TIMEOUT = 3000;
+
 export default function CursorFollower() {
   const ref = useRef<HTMLDivElement>(null);
   const posRef = useRef({ x: -200, y: -200 });
   const targetRef = useRef({ x: -200, y: -200 });
   const rafRef = useRef(0);
+  const idleRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const pausedRef = useRef(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -17,11 +21,21 @@ export default function CursorFollower() {
 
     const onMouse = (e: MouseEvent) => {
       targetRef.current = { x: e.clientX, y: e.clientY };
+      pausedRef.current = false;
+      clearTimeout(idleRef.current);
+      idleRef.current = setTimeout(() => {
+        pausedRef.current = true;
+      }, IDLE_TIMEOUT);
     };
 
     window.addEventListener("mousemove", onMouse, { passive: true });
 
     function animate() {
+      if (pausedRef.current) {
+        rafRef.current = requestAnimationFrame(animate);
+        return;
+      }
+
       posRef.current.x += (targetRef.current.x - posRef.current.x) * 0.04;
       posRef.current.y += (targetRef.current.y - posRef.current.y) * 0.04;
 
@@ -37,6 +51,7 @@ export default function CursorFollower() {
     return () => {
       cancelAnimationFrame(rafRef.current);
       window.removeEventListener("mousemove", onMouse);
+      clearTimeout(idleRef.current);
     };
   }, []);
 

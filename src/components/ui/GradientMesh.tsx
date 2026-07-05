@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 
 type Blob = {
+  id: string;
   x: number;
   y: number;
   vx: number;
@@ -33,9 +34,10 @@ function buildBlobs(w: number, h: number): Blob[] {
     for (let i = 0; i < layer.count; i++) {
       const color = COLORS[(li * layer.count + i) % COLORS.length].replace(
         "OPACITY",
-        String(layer.opacity * (0.7 + Math.random() * 0.6))
+        String(layer.opacity * (0.7 + Math.random() * 0.6)),
       );
       blobs.push({
+        id: `b${li}-${i}`,
         x: Math.random() * w,
         y: Math.random() * h,
         vx: (Math.random() - 0.5) * layer.speed,
@@ -66,7 +68,7 @@ export default function GradientMesh() {
     let running = true;
 
     const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     if (prefersReduced) {
@@ -98,6 +100,8 @@ export default function GradientMesh() {
     };
 
     window.addEventListener("mousemove", onMouse, { passive: true });
+
+    const gradientCache = new Map<string, CanvasGradient>();
 
     function draw(time: number) {
       if (!running) return;
@@ -137,11 +141,6 @@ export default function GradientMesh() {
         const pulse = 1 + Math.sin(t * 0.4 + blob.phase) * 0.12;
         const r = blob.radius * pulse;
 
-        const gradient = ctx!.createRadialGradient(
-          blob.x, blob.y, 0,
-          blob.x, blob.y, r
-        );
-
         const alpha = blob.layer === 0
           ? 0.06 * (1 + Math.sin(t * 0.2 + blob.phase) * 0.4)
           : blob.layer === 1
@@ -150,10 +149,26 @@ export default function GradientMesh() {
 
         const colorStr = blob.color.replace(
           /[\d.]+(?=\)$)/,
-          String(alpha)
+          String(alpha),
         );
-        gradient.addColorStop(0, colorStr);
-        gradient.addColorStop(1, "transparent");
+
+        const cacheKey = `${blob.id}-${r.toFixed(0)}-${blob.x.toFixed(0)}-${blob.y.toFixed(0)}`;
+        let gradient = gradientCache.get(cacheKey);
+
+        if (!gradient) {
+          gradient = ctx!.createRadialGradient(
+            blob.x, blob.y, 0,
+            blob.x, blob.y, r,
+          );
+          gradient.addColorStop(0, colorStr);
+          gradient.addColorStop(1, "transparent");
+          gradientCache.set(cacheKey, gradient);
+
+          if (gradientCache.size > 100) {
+            const first = gradientCache.keys().next().value;
+            if (first) gradientCache.delete(first);
+          }
+        }
 
         ctx!.fillStyle = gradient;
         ctx!.beginPath();
@@ -166,11 +181,21 @@ export default function GradientMesh() {
 
     rafRef.current = requestAnimationFrame(draw);
 
+    const onVisibility = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(rafRef.current);
+      } else {
+        rafRef.current = requestAnimationFrame(draw);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
     return () => {
       running = false;
       cancelAnimationFrame(rafRef.current);
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMouse);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 

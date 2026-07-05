@@ -2,18 +2,19 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://tomefy.page"),
   title: {
     default: "Tomefy — AI Automation & AI Agent Engineer",
     template: "%s | Tomefy",
   },
   description:
     "Premium bilingual portfolio of Tomefy, AI Automation Engineer and AI Agent Engineer.",
-  icons: [{ url: "/images/logo-alone.png", type: "image/png" }],
+  icons: [{ url: "/images/logo-alone.webp", type: "image/webp" }],
   openGraph: {
     title: "Tomefy — AI Automation & AI Agent Engineer",
     description:
       "Premium bilingual portfolio of Tomefy, AI Automation Engineer and AI Agent Engineer.",
-    url: "https://tomefy.com",
+    url: "https://tomefy.page",
     siteName: "Tomefy",
     locale: "en_US",
     type: "website",
@@ -25,10 +26,10 @@ export const metadata: Metadata = {
         type: "image/png",
       },
       {
-        url: "/images/logo-with-name.png",
+        url: "/images/logo-with-name.webp",
         width: 1536,
         height: 1024,
-        type: "image/png",
+        type: "image/webp",
       },
     ],
   },

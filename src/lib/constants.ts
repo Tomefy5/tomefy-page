@@ -10,4 +10,4 @@ export const socialLinks = [
 
 export const email = "tomefy@sainalabs.com";
 
-export const siteUrl = "https://tomefy.com";
+export const siteUrl = "https://tomefy.page";

@@ -47,7 +47,7 @@ export default async function AboutPage() {
             <MotionWrapper variant="fadeIn" delay={0.3}>
               <div className="relative h-44 w-44 shrink-0 overflow-hidden rounded-full border border-border-glass md:h-48 md:w-48">
                 <Image
-                  src="/images/tomefy-pdp.png"
+                  src="/images/tomefy-pdp.webp"
                   alt="Tomefy"
                   fill
                   className="object-cover"

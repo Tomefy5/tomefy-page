@@ -107,7 +107,7 @@ export default function Navbar() {
           aria-label="Tomefy Home"
         >
           <Image
-            src="/images/logo-alone.png"
+            src="/images/logo-alone.webp"
             alt=""
             width={72}
             height={48}
