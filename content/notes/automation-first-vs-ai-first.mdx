@@ -1,0 +1,88 @@
+---
+title:
+  en: "Automation-first vs AI-first: a framework"
+  fr: "Automatisation d'abord vs IA d'abord : un framework"
+date: "2026-03"
+slug: "automation-first-vs-ai-first"
+excerpt:
+  en: "Not every problem needs AI. A mental model for deciding when to automate with rules and when to bring in intelligence."
+  fr: "Tous les problèmes n'ont pas besoin d'IA. Un modèle mental pour décider quand automatiser avec des règles et quand faire appel à l'intelligence."
+---
+
+# {title.en}
+
+## Not every problem needs AI
+
+AI is powerful, but it's also expensive, non-deterministic, and hard to observe. Before reaching for an LLM, ask: can this be solved with rules?
+
+## The decision framework
+
+### Use automation-first (rules) when:
+
+- The process is deterministic (same input → same output)
+- Rules are well-defined and rarely change
+- You need 100% reliability and auditability
+- Cost and latency must be predictable
+
+Examples: data validation, routing based on fields, simple calculations, file organization.
+
+### Use AI-first (agents/LLMs) when:
+
+- The process involves ambiguity or unstructured data
+- Decisions require context, nuance, or judgment
+- The rules change frequently or are hard to codify
+- You need natural language understanding or generation
+
+Examples: email triage, document classification, customer support, code review.
+
+## The hybrid approach
+
+The best systems combine both: rules for the structure, AI for the intelligence.
+
+```
+Rule-based router → AI agent for complex cases → Rule-based validator → Human escalation
+```
+
+## Conclusion
+
+Start with rules. Add AI where rules break. Automate first, intelligent second.
+
+---
+
+{title.fr}
+
+## Tous les problèmes n'ont pas besoin d'IA
+
+L'IA est puissante, mais elle est aussi coûteuse, non déterministique et difficile à observer. Avant d'avoir recours à un LLM, demandez-vous : ce problème peut-il être résolu avec des règles ?
+
+## Le framework de décision
+
+### Utilisez l'automatisation d'abord (règles) quand :
+
+- Le processus est déterministe (même entrée → même sortie)
+- Les règles sont bien définissent et changent rarement
+- Vous avez besoin d'une fiabilité et d'une auditabilité à 100 %
+- Le coût et la latence doivent être prévisibles
+
+Exemples : validation de données, routage basé sur des champs, calculs simples, organisation de fichiers.
+
+### Utilisez l'IA d'abord (agents/LLMs) quand :
+
+- Le processus implique de l'ambiguïté ou des données non structurées
+- Les décisions requièrent du contexte, des nuances ou du jugement
+- Les règles changent fréquemment ou sont difficiles à codifier
+- Vous avez besoin de compréhension ou de génération en langage naturel
+
+Exemples : tri d'emails, classification de documents, support client, révision de code.
+
+## L'approche hybride
+
+Les meilleurs systèmes combinent les deux : des règles pour la structure, de l'IA pour l'intelligence.
+
+```
+Routeur basé sur des règles → Agent IA pour les cas complexes → Validateur basé sur des règles → Escalade humaine
+```
+
+## Conclusion
+
+Commencez par les règles. Ajoutez de l'IA là où les règles échouent. Automatisez d'abord, rendez intelligent ensuite.

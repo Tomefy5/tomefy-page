@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations, getLocale } from "next-intl/server";
 import { generatePageMetadata } from "@/lib/metadata";
 import { PageLayout, SectionDivider } from "@/components/ui";
 import {
@@ -22,10 +23,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return generatePageMetadata({ locale, namespace: "HomePage", path: "" });
 }
 
-export default function HomePage() {
+export default async function HomePage({ params }: Props) {
+  const { locale } = await params;
+  const t = await getTranslations("HomePage.hero");
+
   return (
     <PageLayout>
-      <HeroSection />
+      <HeroSection
+        eyebrow={t("eyebrow")}
+        headline={t("headline")}
+        subtitle={t("subtitle")}
+        cta={t("cta")}
+        secondaryAction={t("secondaryAction")}
+        locale={locale}
+      />
       <SectionDivider variant="curve" />
       <FounderSection />
       <SectionDivider variant="angled" />

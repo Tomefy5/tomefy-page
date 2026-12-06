@@ -1,0 +1,122 @@
+---
+title:
+  en: "Building observable agent systems"
+  fr: "Construire des systèmes d'agents observables"
+date: "2026-02"
+slug: "building-observable-agent-systems"
+excerpt:
+  en: "You can't improve what you can't see. How I approach observability for autonomous AI systems — tracing decisions, measuring outcomes, detecting drift."
+  fr: "On ne peut pas améliorer ce qu'on ne voit pas. Comment j'aborde l'observabilité pour les systèmes d'IA autonomes — tracer les décisions, mesurer les résultats, détecter la dérive."
+---
+
+# {title.en}
+
+## You can't improve what you can't see
+
+An agent that works in a demo but fails in production isn't valuable. The difference between a toy and a production system is observability.
+
+When an agent makes a wrong decision, you need to know: why? What did it see? What did it consider? What tools did it call?
+
+## The observability stack
+
+### Tracing
+
+Trace every step of an agent's execution:
+
+- User input → agent reasoning → tool call → tool result → final output
+- Each span should capture: input, output, latency, token usage, model used
+- Correlate traces across multiple agents in a multi-agent system
+
+### Metrics
+
+Track the right numbers:
+
+- **Success rate**: % of tasks completed without human intervention
+- **Latency**: time from trigger to resolution
+- **Cost**: tokens consumed per task
+- **Error rate**: % of failed tool calls or invalid outputs
+- **Escalation rate**: % of tasks handed off to humans
+
+### Drift detection
+
+Models change. Prompts degrade. You need to detect when:
+
+- Output quality drops below a threshold
+- Tool call patterns change unexpectedly
+- User satisfaction scores decline
+
+## Implementation
+
+```
+┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+│   Agent     │────│   Tracer    │────│   Storage   │
+│  (decision) │    │   (span)    │    │  (DB/S3)    │
+└─────────────┘    └─────────────┘    └─────────────┘
+       │                   │
+       ▼                   ▼
+┌─────────────┐    ┌─────────────┐
+│  Dashboard  │◀───│  Analyzer   │
+│  (metrics)  │    │  (alerts)   │
+└─────────────┘    └─────────────┘
+```
+
+## Conclusion
+
+Build observability from day one. It's not an afterthought—it's the foundation of trustworthy autonomous systems.
+
+---
+
+{title.fr}
+
+## On ne peut pas améliorer ce qu'on ne voit pas
+
+Un agent qui fonctionne en démo mais échoue en production n'a pas de valeur. La différence entre un jouet et un système de production, c'est l'observabilité.
+
+Quand un agent prend une mauvaise décision, vous devez savoir : pourquoi ? Qu'a-t-il vu ? Qu'a-t-il considéré ? Quels outils a-t-il appelés ?
+
+## La pile d'observabilité
+
+### Traçage
+
+Tracez chaque étape de l'exécution d'un agent :
+
+- Entrée utilisateur → raisonnement de l'agent → appel d'outil → résultat de l'outil → sortie finale
+- Chaque span doit capturer : entrée, sortie, latence, consommation de tokens, modèle utilisé
+- Corréléz les traces entre plusieurs agents dans un système multi-agents
+
+### Métriques
+
+Suivez les bons indicateurs :
+
+- **Taux de succès** : % de tâches complétées sans intervention humaine
+- **Latence** : temps du déclencheur à la résolution
+- **Coût** : tokens consommés par tâche
+- **Taux d'erreur** : % d'appels d'outils échoués ou de sorties invalides
+- **Taux d'escalade** : % de tâches transmises à des humains
+
+### Détection de dérive
+
+Les modèles changent. Les prompts se dégradent. Vous devez détecter quand :
+
+- La qualité de sortie descend sous un seuil
+- Les motifs d'appel d'outils changent de façon inattendue
+- Les scores de satisfaction utilisateur baissent
+
+## Implémentation
+
+```
+┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+│   Agent     │────│   Tracer    │────│   Storage   │
+│  (décision) │    │   (span)    │    │  (BD/S3)    │
+└─────────────┘    └─────────────┘    └─────────────┘
+       │                   │
+       ▼                   ▼
+┌─────────────┐    ┌─────────────┐
+│ Tableau de  │◀───│  Analyseur  │
+│  bord (métriques) │    │  (alertes)  │
+└─────────────┘    └─────────────┘
+```
+
+## Conclusion
+
+Construisez l'observabilité dès le premier jour. Ce n'est pas une réflexion après coup—c'est le fondement des systèmes autonomes dignes de confiance.

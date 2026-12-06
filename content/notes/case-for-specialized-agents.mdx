@@ -1,0 +1,78 @@
+---
+title:
+  en: "The case for specialized agents"
+  fr: "Le cas des agents spécialisés"
+date: "2026-01"
+slug: "case-for-specialized-agents"
+excerpt:
+  en: "Why I prefer many small, specialized agents over one large general-purpose model. Lessons from building production agent systems."
+  fr: "Pourquoi je préfère plusieurs petits agents spécialisés plutôt qu'un grand modèle généraliste. Leçons tirées de la construction de systèmes d'agents en production."
+---
+
+# {title.en}
+
+## One model to rule them all?
+
+The temptation is strong: build one giant agent that knows everything, does everything, and handles every edge case. It sounds elegant. It fails in production.
+
+Large general-purpose agents are slow, expensive, and impossible to debug. When something goes wrong, you can't tell which part of the monolith failed.
+
+## The case for specialization
+
+Small, specialized agents win because:
+
+1. **Each agent does one thing well**: classification, extraction, routing, decision-making
+2. **Easier to test**: you can validate each agent independently
+3. **Cheaper**: small models for simple tasks, large models only for complex reasoning
+4. **Faster**: less context, fewer tokens, lower latency
+5. **Easier to observe**: each agent's scope is clear, making failures easier to isolate
+
+## The supervisor pattern
+
+A supervisor agent coordinates specialized workers:
+
+```
+User request → Supervisor → [Specialist A] → [Specialist B] → Final answer
+         └─→ fallback to human if confidence is low
+```
+
+The supervisor doesn't do the work. It routes, monitors, and recovers from errors.
+
+## Conclusion
+
+Don't build a god agent. Build a team of specialists, coordinated by a smart supervisor.
+
+---
+
+{title.fr}
+
+## Un modèle pour les gouverner tous ?
+
+La tentation est forte : construire un seul agent géant qui sait tout, fait tout et gère chaque cas limite. Cela semble élégant. Cela échoue en production.
+
+Les agents généralistes à grande échelle sont lents, coûteux et impossibles à déboguer. Quand quelque chose ne va pas, vous ne pouvez pas dire quelle partie du monolithe a échoué.
+
+## Le cas pour la spécialisation
+
+Les petits agents spécialisés gagnent parce que :
+
+1. **Chaque agent fait une chose bien** : classification, extraction, routage, prise de décision
+2. **Plus facile à tester** : vous pouvez valider chaque agent indépendamment
+3. **Moins cher** : petits modèles pour les tâches simples, grands modèles seulement pour le raisonnement complexe
+4. **Plus rapide** : moins de contexte, moins de tokens, latence plus faible
+5. **Plus facile à observer** : le périmètre de chaque agent est clair, ce qui rend les échecs plus faciles à isoler
+
+## Le pattern superviseur
+
+Un agent superviseur coordonne des travailleurs spécialisés :
+
+```
+Demande utilisateur → Superviseur → [Spécialiste A] → [Spécialiste B] → Réponse finale
+          └─→ bascule vers un humain si la confiance est faible
+```
+
+Le superviseur ne fait pas le travail. Il route, surveille et récupère des erreurs.
+
+## Conclusion
+
+Ne construisez pas un agent-dieu. Construisez une équipe de spécialistes, coordonnée par un superviseur intelligent.

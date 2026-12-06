@@ -1,0 +1,70 @@
+---
+title:
+  en: "The hidden cost of prompt engineering"
+  fr: "Le coût caché du prompt engineering"
+date: "2026-04"
+slug: "hidden-cost-prompt-engineering"
+excerpt:
+  en: "Prompt engineering seems cheap until you have 200 prompts in production. A framework for managing, testing, and optimizing prompts at scale."
+  fr: "Le prompt engineering semble peu coûteux jusqu'à ce que vous ayez 200 prompts en production. Un framework pour gérer, tester et optimiser les prompts à grande échelle."
+---
+
+# {title.en}
+
+## The prompt debt problem
+
+Prompt engineering looks easy in the beginning. Write a few instructions, test them in a playground, deploy. It feels fast and cheap.
+
+But in production, prompts accumulate. You end up with 50, 100, 200+ prompts scattered across your codebase, each one slightly different, each one maintaining its own implicit contract with the model.
+
+This is prompt debt. And like technical debt, it compounds.
+
+## What scales poorly
+
+- **Inline prompts**: hard to version, test, or audit
+- **Implicit contracts**: no schema for inputs or outputs
+- **No regression testing**: changing one prompt breaks another silently
+- **No observability**: you can't see which version produced which output
+
+## A framework for scale
+
+1. **Treat prompts as code**: version them, review them, test them
+2. **Define input/output schemas**: every prompt should declare what it accepts and returns
+3. **A/B test variants**: run candidate prompts side-by-side on real data
+4. **Log everything**: input, output, latency, cost, user feedback
+5. **Centralize management**: one registry, not dozens of files
+
+## Conclusion
+
+Prompt engineering isn't a one-time task. It's an ongoing discipline. Build the infrastructure early, or pay the interest later.
+
+---
+
+{title.fr}
+
+## Le problème de la dette de prompts
+
+L'ingénierie de prompts paraît facile au début. Écrire quelques instructions, les tester dans un playground, les déployer. Cela semble rapide et peu coûteux.
+
+Mais en production, les prompts s'accumulent. Vous vous retrouvez avec 50, 100, 200+ prompts dispersés dans votre codebase, chacun légèrement différent, chacun maintenant son propre contrat implicite avec le modèle.
+
+C'est la dette de prompts. Et comme la dette technique, elle se compose.
+
+## Ce qui ne scale pas
+
+- **Prompts en ligne** : difficiles à versionner, tester ou auditer
+- **Contrats implicites** : pas de schéma pour les entrées ou les sorties
+- **Pas de tests de régression** : changer un prompt en casse un autre silencieusement
+- **Pas d'observabilité** : vous ne pouvez pas voir quelle version a produit quelle sortie
+
+## Un framework pour l'échelle
+
+1. **Traitez les prompts comme du code** : versionnez-les, révisez-les, testez-les
+2. **Définissez des schémas d'entrée/sortie** : chaque prompt doit déclarer ce qu'il accepte et retourne
+3. **Testez des variantes A/B** : exécutez des prompts candidats côte à côte sur des données réelles
+4. **Loggez tout** : entrée, sortie, latence, coût, feedback utilisateur
+5. **Centralisez la gestion** : un registre, pas des dizaines de fichiers
+
+## Conclusion
+
+L'ingénierie de prompts n'est pas une tâche ponctuelle. C'est une discipline continue. Construisez l'infrastructure tôt, ou payez les intérêts plus tard.

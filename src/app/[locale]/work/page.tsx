@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { generatePageMetadata } from "@/lib/metadata";
-import { Container, Section, Heading, Badge, MotionWrapper, Float, Card, PageLayout } from "@/components/ui";
+import {
+  Container,
+  Section,
+  Heading,
+  Badge,
+  MotionWrapper,
+  Card,
+  PageLayout,
+} from "@/components/ui";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -24,28 +32,66 @@ export default async function WorkPage() {
     github?: string;
   }[];
 
+  // Extract unique tags for filter
+  const allTags = Array.from(
+    new Set(items.flatMap((item) => item.tags)),
+  ).sort();
+
   return (
     <PageLayout>
       <Section>
         <Container>
-          <MotionWrapper variant="scaleIn">
-            <Heading variant="display">{t("title")}</Heading>
-          </MotionWrapper>
-          <MotionWrapper variant="scaleIn" delay={0.1} className="mt-6 max-w-2xl">
-            <p className="text-body text-text-secondary">
-              {t("description")}
-            </p>
+          <MotionWrapper variant="fadeInUp">
+            <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
+              <div>
+                <Heading variant="label">{t("title")}</Heading>
+                <Heading variant="display" className="mt-2">
+                  {t("title")}
+                </Heading>
+              </div>
+              <p className="text-body text-text-secondary max-w-2xl">
+                {t("description")}
+              </p>
+            </div>
           </MotionWrapper>
         </Container>
       </Section>
 
       <Section decorated>
         <Container>
-          <div className="grid gap-6 md:grid-cols-2">
+          {/* Tag filters */}
+          <MotionWrapper variant="fadeInUp" delay={0.1} className="mb-12">
+            <div className="flex flex-wrap gap-3">
+              {allTags.map((tag) => (
+                <Badge
+                  key={tag}
+                  variant="muted"
+                  className="cursor-pointer hover:border-accent/40 hover:text-accent transition-all duration-200"
+                >
+                  {tag}
+                </Badge>
+              ))}
+            </div>
+          </MotionWrapper>
+
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {items.map((item, i) => (
-              <Float key={item.title} delay={i * 0.1} distance={5} duration={5}>
-                <Card as="article" className="group">
-                  <div className="flex items-start justify-between gap-4">
+              <MotionWrapper
+                key={item.title}
+                variant="fadeInUp"
+                delay={i * 0.08}
+                staggerChildren={0.04}
+              >
+                <Card as="article" className="group relative overflow-hidden">
+                  {/* Decorative glow on hover */}
+                  <div
+                    className="absolute inset-0 -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    style={{
+                      background:
+                        "radial-gradient(circle at center, var(--color-accent-glow), transparent 70%)",
+                    }}
+                  />
+                  <div className="flex items-start justify-between gap-4 pb-4 border-b border-border-glass">
                     <h3 className="heading-card min-w-0 text-text-primary transition-colors group-hover:text-accent">
                       {item.title}
                     </h3>
@@ -67,12 +113,12 @@ export default async function WorkPage() {
                         rel="noopener noreferrer"
                         className="meta ml-auto text-text-tertiary transition-colors hover:text-accent"
                       >
-                        GitHub &rarr;
+                        GitHub →
                       </a>
                     )}
                   </div>
                 </Card>
-              </Float>
+              </MotionWrapper>
             ))}
           </div>
         </Container>

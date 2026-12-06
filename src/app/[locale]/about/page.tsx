@@ -2,7 +2,16 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { generatePageMetadata } from "@/lib/metadata";
-import { Container, Section, Heading, MotionWrapper, Float, Card, PageLayout } from "@/components/ui";
+import {
+  Container,
+  Section,
+  Heading,
+  MotionWrapper,
+  Float,
+  Card,
+  PageLayout,
+  Marquee,
+} from "@/components/ui";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -26,50 +35,39 @@ export default async function AboutPage() {
     <PageLayout>
       <Section>
         <Container>
-          <div className="flex flex-col items-start gap-12 md:flex-row">
-            <div className="flex-1">
-              <MotionWrapper variant="scaleIn">
-                <Heading variant="label">{t("title")}</Heading>
-              </MotionWrapper>
-              <MotionWrapper variant="scaleIn" delay={0.1} className="mt-6">
-                <Heading variant="display">{t("hero.heading")}</Heading>
-              </MotionWrapper>
-              <MotionWrapper variant="scaleIn" delay={0.2} className="mt-8">
-                <div className="space-y-4 text-body text-text-secondary">
-                  {t("hero.body")
-                    .split("\n\n")
-                    .map((p, i) => (
-                      <p key={i}>{p}</p>
-                    ))}
-                </div>
-              </MotionWrapper>
+          <MotionWrapper variant="fadeInUp">
+            <Heading variant="label">{t("title")}</Heading>
+          </MotionWrapper>
+          <MotionWrapper variant="fadeInUp" delay={0.1} className="mt-6">
+            <Heading variant="display">{t("hero.heading")}</Heading>
+          </MotionWrapper>
+          <MotionWrapper variant="fadeInUp" delay={0.2} className="mt-8">
+            <div className="space-y-4 text-body text-text-secondary">
+              {t("hero.body")
+                .split("\n\n")
+                .map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
             </div>
-            <MotionWrapper variant="fadeIn" delay={0.3}>
-              <div className="relative h-44 w-44 shrink-0 overflow-hidden rounded-full border border-border-glass md:h-48 md:w-48">
-                <Image
-                  src="/images/tomefy-pdp.webp"
-                  alt="Tomefy"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 176px, 192px"
-                  priority
-                />
-              </div>
-            </MotionWrapper>
-          </div>
+          </MotionWrapper>
         </Container>
       </Section>
 
       <Section decorated>
         <Container>
-          <MotionWrapper variant="scaleIn">
+          <MotionWrapper variant="fadeInUp">
             <Heading variant="label">{t("expertise.heading")}</Heading>
           </MotionWrapper>
-          <MotionWrapper variant="scaleIn" delay={0.1} className="mt-12">
-            <div className="grid gap-6 md:grid-cols-2">
+          <MotionWrapper variant="fadeInUp" delay={0.1} className="mt-12">
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
               {expertise.map((item, i) => (
-                <Float key={item.title} delay={i * 0.1} distance={5} duration={5}>
-                  <Card as="div" className="group">
+                <Float key={item.title} delay={i * 0.08} distance={6} duration={5}>
+                  <Card as="div" className="group text-center">
+                    <div className="mx-auto h-12 w-12 rounded-full border border-accent/30 bg-accent/5 flex items-center justify-center mb-4 transition-all duration-300 group-hover:border-accent group-hover:bg-accent/20">
+                      <span className="text-accent font-medium text-sm">
+                        {i + 1}
+                      </span>
+                    </div>
                     <h3 className="heading-card text-text-primary transition-colors group-hover:text-accent">
                       {item.title}
                     </h3>
@@ -86,11 +84,11 @@ export default async function AboutPage() {
 
       <Section>
         <Container className="max-w-3xl">
-          <MotionWrapper variant="scaleIn">
+          <MotionWrapper variant="fadeInUp">
             <Heading variant="label">{t("approach.heading")}</Heading>
           </MotionWrapper>
-          <MotionWrapper variant="scaleIn" delay={0.1} className="mt-8">
-            <div className="space-y-4 text-body text-text-secondary">
+          <MotionWrapper variant="fadeInUp" delay={0.1} className="mt-8">
+            <div className="space-y-6 text-body text-text-secondary">
               {t("approach.body")
                 .split("\n\n")
                 .map((p, i) => (

@@ -7,7 +7,13 @@ import { Geist, Geist_Mono } from "next/font/google";
 import PageTransition from "@/components/ui/PageTransition";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { GradientMesh, CursorFollower, NoiseOverlay } from "@/components/ui";
+import {
+  GradientMesh,
+  CursorFollower,
+  NoiseOverlay,
+  ScrollProgress,
+  BackToTop,
+} from "@/components/ui";
 import { siteUrl } from "@/lib/constants";
 
 const geistSans = Geist({
@@ -113,6 +119,12 @@ export default async function LocaleLayout({
         </div>
 
         <Footer locale={locale} />
+
+        {/* Read progress bar */}
+        <ScrollProgress />
+
+        {/* Back to top */}
+        <BackToTop />
       </body>
     </html>
   );
