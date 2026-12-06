@@ -1,7 +1,4 @@
-"use client";
-
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { MDXProvider } from "@mdx-js/react";
 
 type MDXRendererProps = {
   source: string;
@@ -65,12 +62,7 @@ const components = {
   ),
 };
 
-export default function MDXRenderer({ source, className }: MDXRendererProps) {
-  return (
-    <MDXProvider components={components}>
-      <div className={className}>
-        <MDXRemote source={source} />
-      </div>
-    </MDXProvider>
-  );
+export default async function MDXRenderer({ source, className }: MDXRendererProps) {
+  const content = await MDXRemote({ source, components });
+  return <div className={className}>{content}</div>;
 }
